@@ -127,11 +127,33 @@ async function fetchActivityFeed() {
 
   const NOTE_USER = 'yusukesakai_log';
   const RSS_URL = `https://note.com/${NOTE_USER}/rss`;
+  // note.com の RSS は CORS を許していないので、ブラウザからは中継を通して読む。
+  // 1番手は自前の Cloudflare Worker。無料の allorigins は応答なしが多い（11/26 6回中5回）ので2番手に下げた。
+  const WORKER_URL = 'https://sakai-site-mcp.sakai-site-mcp.workers.dev/note-rss';
   const PROXY_URL = `https://api.allorigins.win/raw?url=${encodeURIComponent(RSS_URL)}`;
+  const TIMEOUT_MS = 8000;
+
+  // 8秒で打ち切り、res.ok でない応答も失敗として投げる
+  async function fetchText(url) {
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), TIMEOUT_MS);
+    try {
+      const res = await fetch(url, { signal: ctrl.signal });
+      if (!res.ok) throw new Error(`HTTP ${res.status}: ${url}`);
+      return await res.text();
+    } finally {
+      clearTimeout(timer);
+    }
+  }
 
   try {
-    const res = await fetch(PROXY_URL);
-    const text = await res.text();
+    let text;
+    try {
+      text = await fetchText(WORKER_URL);
+    } catch (err) {
+      console.warn('activity feed: worker failed, trying allorigins:', err);
+      text = await fetchText(PROXY_URL);
+    }
     const xml = new DOMParser().parseFromString(text, 'text/xml');
     const items = Array.from(xml.querySelectorAll('item')).slice(0, 6);
 
