@@ -477,8 +477,6 @@ section[id] { scroll-margin-top: var(--head-h); }
 .about-message {
   font-size: 0.97rem;
   line-height: 2.15;
-  padding-left: 20px;
-  border-left: 2px solid var(--brass);
   margin-bottom: 30px;
 }
 
