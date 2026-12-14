@@ -37,7 +37,7 @@
   <!-- AI向けのサイト要約（llms.txt）。rel="alternate" で機械可読な別形式として案内する -->
   <link rel="alternate" type="text/plain" title="llms.txt" href="llms.txt">
 
-  <link rel="stylesheet" href="css/style.css?v=20261214g">
+  <link rel="stylesheet" href="css/style.css?v=20261214p">
   <!-- Font Awesome: Xアイコン fa-x-twitter は 6.4.2 で追加されたため 6.0.0 では表示されない。6.7.2 に更新 -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
 
@@ -353,46 +353,71 @@
       </div>
     </section>
 
-    <!-- 07 ギャラリー -->
+    <!-- 07 写真 -->
     <section id="gallery" class="section section-gallery">
       <header class="sec-head">
         <span class="sec-index">07</span>
         <h2 class="sec-title">写真</h2>
         <span class="sec-en" aria-hidden="true">PHOTOS</span>
       </header>
+      <ul class="gallery-slots" id="gallerySlots" aria-label="写真（押すと大きく表示）" hidden></ul>
+      <!-- 写真の一覧。JS が動かないときは横に送って見る -->
       <div class="gallery-strip" id="galleryStrip" tabindex="0" role="region" aria-label="写真（横にスクロールできます）">
         <ul class="gallery-track">
           <!-- gallery:start -->
-          <li><img src="images/gallery/01-8d9e68be.webp" width="480" height="640" loading="lazy" decoding="async" alt="街頭でマイクを持って話す酒井ゆうすけ"></li>
-          <li><img src="images/gallery/02-295ce720.webp" width="482" height="640" loading="lazy" decoding="async" alt="拡声機を肩に掛けた後ろ姿と時計台"></li>
-          <li><img src="images/gallery/03-ae44dea9.webp" width="482" height="640" loading="lazy" decoding="async" alt="生け垣のそばでマイクを持って話す酒井ゆうすけ"></li>
-          <li><img src="images/gallery/04-25a8451b.webp" width="480" height="640" loading="lazy" decoding="async" alt="駅前の歩道で手を上げて話す酒井ゆうすけ"></li>
-          <li><img src="images/gallery/05-1925bdf1.webp" width="482" height="640" loading="lazy" decoding="async" alt="青空の下でマイクを持って話す酒井ゆうすけ"></li>
-          <li><img src="images/gallery/06-ccba5b78.webp" width="482" height="640" loading="lazy" decoding="async" alt="街の一角でマイクを持って話す酒井ゆうすけ"></li>
-          <li><img src="images/gallery/07-12bbc675.webp" width="850" height="640" loading="lazy" decoding="async" alt="曇り空の下、集まった人の前で話す酒井ゆうすけ"></li>
-          <li><img src="images/gallery/08-32ba0173.webp" width="480" height="640" loading="lazy" decoding="async" alt="両手を上げて笑う酒井ゆうすけ"></li>
-          <li><img src="images/gallery/09-501e2a3f.webp" width="480" height="640" loading="lazy" decoding="async" alt="桜の花"></li>
-          <li><img src="images/gallery/10-e6cf0b9c.webp" width="774" height="640" loading="lazy" decoding="async" alt="五月祭の看板の前で両手を広げる酒井ゆうすけ"></li>
-          <li><img src="images/gallery/11-c68a4d5f.webp" width="853" height="640" loading="lazy" decoding="async" alt="すみだ川の看板と東京スカイツリー"></li>
-          <li><img src="images/gallery/12-bbbabbdd.webp" width="480" height="640" loading="lazy" decoding="async" alt="ヘッドマイクを着けて街頭で話す酒井ゆうすけ"></li>
-          <li><img src="images/gallery/13-6b9575ac.webp" width="961" height="640" loading="lazy" decoding="async" alt="盆踊りの会場で振り返る酒井ゆうすけ"></li>
-          <li><img src="images/gallery/14-0a4d1f7c.webp" width="426" height="640" loading="lazy" decoding="async" alt="ちょうちんの明かりの下で踊る酒井ゆうすけ"></li>
-          <li><img src="images/gallery/15-07b2792b.webp" width="482" height="640" loading="lazy" decoding="async" alt="バーのカウンターに立つ酒井ゆうすけ"></li>
-          <li><img src="images/gallery/16-0efe3d40.webp" width="480" height="640" loading="lazy" decoding="async" alt="テントが並ぶ催しの会場での自撮り"></li>
-          <li><img src="images/gallery/17-aaa805c0.webp" width="361" height="640" loading="lazy" decoding="async" alt="シャッターの前でヘッドマイクを着けて話す酒井ゆうすけ"></li>
-          <li><img src="images/gallery/18-017ccd9c.webp" width="480" height="640" loading="lazy" decoding="async" alt="宇宙飛行士の形をしたみこしの前で手を上げる酒井ゆうすけ"></li>
-          <li><img src="images/gallery/19-59be24f1.webp" width="853" height="640" loading="lazy" decoding="async" alt="藝祭の看板の前で手を広げる酒井ゆうすけ"></li>
-          <li><img src="images/gallery/20-1b599d4e.webp" width="853" height="640" loading="lazy" decoding="async" alt="道で休む猫"></li>
-          <li><img src="images/gallery/21-a460f159.webp" width="480" height="640" loading="lazy" decoding="async" alt="駅伝発祥の地の碑の前での自撮り"></li>
-          <li><img src="images/gallery/22-893a663a.webp" width="853" height="640" loading="lazy" decoding="async" alt="ノートPCを前に話す酒井ゆうすけ"></li>
-          <li><img src="images/gallery/23-63e738d3.webp" width="853" height="640" loading="lazy" decoding="async" alt="会議室で開いた勉強会の様子"></li>
-          <li><img src="images/gallery/24-84e7170d.webp" width="853" height="640" loading="lazy" decoding="async" alt="スクリーンを使った勉強会の様子"></li>
-          <li><img src="images/gallery/25-10100479.webp" width="480" height="640" loading="lazy" decoding="async" alt="11月祭の看板"></li>
-          <li><img src="images/gallery/26-1c11cda8.webp" width="480" height="640" loading="lazy" decoding="async" alt="荷物が並ぶ市場を見下ろす窓の前に立つ酒井ゆうすけ"></li>
+          <li><a href="images/gallery/01-8d9e68be-l.webp"><img src="images/gallery/01-8d9e68be.webp" width="480" height="640" loading="lazy" decoding="async" alt="街頭でマイクを持って話す酒井ゆうすけ"></a></li>
+          <li><a href="images/gallery/02-e6cf0b9c-l.webp"><img src="images/gallery/02-e6cf0b9c.webp" width="774" height="640" loading="lazy" decoding="async" alt="五月祭の看板の前で両手を広げる酒井ゆうすけ"></a></li>
+          <li><a href="images/gallery/03-07b2792b-l.webp"><img src="images/gallery/03-07b2792b.webp" width="482" height="640" loading="lazy" decoding="async" alt="バーのカウンターに立つ酒井ゆうすけ"></a></li>
+          <li><a href="images/gallery/04-9c0b19bf-l.webp"><img src="images/gallery/04-9c0b19bf.webp" width="1024" height="640" loading="lazy" decoding="async" alt="自作アプリ AI Agent の家モードの画面。3Dの部屋に犬と黒猫のAIがいる"></a></li>
+          <li><a href="images/gallery/05-25a8451b-l.webp"><img src="images/gallery/05-25a8451b.webp" width="480" height="640" loading="lazy" decoding="async" alt="駅前の歩道で手を上げて話す酒井ゆうすけ"></a></li>
+          <li><a href="images/gallery/06-501e2a3f-l.webp"><img src="images/gallery/06-501e2a3f.webp" width="480" height="640" loading="lazy" decoding="async" alt="桜の花"></a></li>
+          <li><a href="images/gallery/07-59be24f1-l.webp"><img src="images/gallery/07-59be24f1.webp" width="853" height="640" loading="lazy" decoding="async" alt="藝祭の看板の前で手を広げる酒井ゆうすけ"></a></li>
+          <li><a href="images/gallery/08-ccba5b78-l.webp"><img src="images/gallery/08-ccba5b78.webp" width="482" height="640" loading="lazy" decoding="async" alt="街の一角でマイクを持って話す酒井ゆうすけ"></a></li>
+          <li><a href="images/gallery/09-63e738d3-l.webp"><img src="images/gallery/09-63e738d3.webp" width="853" height="640" loading="lazy" decoding="async" alt="会議室で開いた勉強会の様子"></a></li>
+          <li><a href="images/gallery/10-0a4d1f7c-l.webp"><img src="images/gallery/10-0a4d1f7c.webp" width="426" height="640" loading="lazy" decoding="async" alt="ちょうちんの明かりの下で踊る酒井ゆうすけ"></a></li>
+          <li><a href="images/gallery/11-1b599d4e-l.webp"><img src="images/gallery/11-1b599d4e.webp" width="853" height="640" loading="lazy" decoding="async" alt="道で休む猫"></a></li>
+          <li><a href="images/gallery/12-bbbabbdd-l.webp"><img src="images/gallery/12-bbbabbdd.webp" width="480" height="640" loading="lazy" decoding="async" alt="ヘッドマイクを着けて街頭で話す酒井ゆうすけ"></a></li>
+          <li><a href="images/gallery/13-017ccd9c-l.webp"><img src="images/gallery/13-017ccd9c.webp" width="480" height="640" loading="lazy" decoding="async" alt="宇宙飛行士の形をしたみこしの前で手を上げる酒井ゆうすけ"></a></li>
+          <li><a href="images/gallery/14-893a663a-l.webp"><img src="images/gallery/14-893a663a.webp" width="853" height="640" loading="lazy" decoding="async" alt="ノートPCを前に話す酒井ゆうすけ"></a></li>
+          <li><a href="images/gallery/15-1925bdf1-l.webp"><img src="images/gallery/15-1925bdf1.webp" width="482" height="640" loading="lazy" decoding="async" alt="青空の下でマイクを持って話す酒井ゆうすけ"></a></li>
+          <li><a href="images/gallery/16-1c11cda8-l.webp"><img src="images/gallery/16-1c11cda8.webp" width="480" height="640" loading="lazy" decoding="async" alt="荷物が並ぶ市場を見下ろす窓の前に立つ酒井ゆうすけ"></a></li>
+          <li><a href="images/gallery/17-c68a4d5f-l.webp"><img src="images/gallery/17-c68a4d5f.webp" width="853" height="640" loading="lazy" decoding="async" alt="すみだ川の看板と東京スカイツリー"></a></li>
+          <li><a href="images/gallery/18-ae44dea9-l.webp"><img src="images/gallery/18-ae44dea9.webp" width="482" height="640" loading="lazy" decoding="async" alt="生け垣のそばでマイクを持って話す酒井ゆうすけ"></a></li>
+          <li><a href="images/gallery/19-32ba0173-l.webp"><img src="images/gallery/19-32ba0173.webp" width="480" height="640" loading="lazy" decoding="async" alt="両手を上げて笑う酒井ゆうすけ"></a></li>
+          <li><a href="images/gallery/20-98ffeda3-l.webp"><img src="images/gallery/20-98ffeda3.webp" width="1024" height="640" loading="lazy" decoding="async" alt="自作アプリ AI Agent の個別モードの画面。犬のAIを中心に、役割の違うAIが輪になって並ぶ"></a></li>
+          <li><a href="images/gallery/21-295ce720-l.webp"><img src="images/gallery/21-295ce720.webp" width="482" height="640" loading="lazy" decoding="async" alt="拡声機を肩に掛けた後ろ姿と時計台"></a></li>
+          <li><a href="images/gallery/22-6b9575ac-l.webp"><img src="images/gallery/22-6b9575ac.webp" width="961" height="640" loading="lazy" decoding="async" alt="盆踊りの会場で振り返る酒井ゆうすけ"></a></li>
+          <li><a href="images/gallery/23-aaa805c0-l.webp"><img src="images/gallery/23-aaa805c0.webp" width="361" height="640" loading="lazy" decoding="async" alt="シャッターの前でヘッドマイクを着けて話す酒井ゆうすけ"></a></li>
+          <li><a href="images/gallery/24-10100479-l.webp"><img src="images/gallery/24-10100479.webp" width="480" height="640" loading="lazy" decoding="async" alt="11月祭の看板"></a></li>
+          <li><a href="images/gallery/25-84e7170d-l.webp"><img src="images/gallery/25-84e7170d.webp" width="853" height="640" loading="lazy" decoding="async" alt="スクリーンを使った勉強会の様子"></a></li>
+          <li><a href="images/gallery/26-0efe3d40-l.webp"><img src="images/gallery/26-0efe3d40.webp" width="480" height="640" loading="lazy" decoding="async" alt="テントが並ぶ催しの会場での自撮り"></a></li>
+          <li><a href="images/gallery/27-12bbc675-l.webp"><img src="images/gallery/27-12bbc675.webp" width="850" height="640" loading="lazy" decoding="async" alt="曇り空の下、集まった人の前で話す酒井ゆうすけ"></a></li>
+          <li><a href="images/gallery/28-a460f159-l.webp"><img src="images/gallery/28-a460f159.webp" width="480" height="640" loading="lazy" decoding="async" alt="駅伝発祥の地の碑の前での自撮り"></a></li>
           <!-- gallery:end -->
         </ul>
       </div>
-      <button type="button" class="gallery-toggle" id="galleryToggle" hidden>写真の流れを止める</button>
+      <button type="button" class="gallery-more" id="galleryMore" hidden>他の写真を見る</button>
+      <dialog class="photo-list" id="photoList" aria-labelledby="photoListTitle">
+        <div class="photo-list-head">
+          <p class="photo-list-title" id="photoListTitle">写真の一覧</p>
+          <button type="button" class="photo-list-close" aria-label="一覧を閉じる">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg>
+          </button>
+        </div>
+        <ul class="photo-list-grid" id="photoListGrid"></ul>
+      </dialog>
+      <dialog class="photo-view" id="photoView" aria-label="写真の拡大表示">
+        <img id="photoViewImg" alt="">
+        <button type="button" class="photo-view-close" aria-label="閉じる">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg>
+        </button>
+        <button type="button" class="photo-view-prev" aria-label="前の写真">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4l-8 8 8 8"/></svg>
+        </button>
+        <button type="button" class="photo-view-next" aria-label="次の写真">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4l8 8-8 8"/></svg>
+        </button>
+      </dialog>
     </section>
 
     <!-- 08 お問い合わせ -->
@@ -511,7 +536,7 @@
     </div>
   </footer>
 
-  <script src="js/script.js?v=20261214g"></script>
+  <script src="js/script.js?v=20261214p"></script>
   <script src="seiji-shikin/sankey.js"></script>
   <script>
   // 「05 政治資金」に収支フロー図を埋め込む（数字は /seiji-shikin/data.json。詳細ページと同じ描画コード）

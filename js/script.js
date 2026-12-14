@@ -215,121 +215,192 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
 });
 
 /* ===========================
-   Gallery strip
-   （写真の帯を右から左へ流す。スマホで指でも送れるよう、CSSアニメーションではなく
-     scrollLeft を進める。写真が0枚なら何もしない）
+   Gallery
+   （横に並べた枠の写真を、INTERVAL_MS ごとに1枚ずつふわっと次の写真へ入れ替える。
+     並び順は index.html の一覧の順。写真が0枚なら何もしない）
 =========================== */
 (function () {
   const strip = document.getElementById('galleryStrip');
-  const toggle = document.getElementById('galleryToggle');
-  if (!strip || !toggle) return;
-  const track = strip.querySelector('.gallery-track');
-  const originals = Array.from(track.children);
-  if (originals.length === 0) return;
+  const slots = document.getElementById('gallerySlots');
+  const more = document.getElementById('galleryMore');
+  const list = document.getElementById('photoList');
+  const grid = document.getElementById('photoListGrid');
+  const view = document.getElementById('photoView');
+  if (!strip || !slots || !more || !list || !grid || !view) return;
+  const links = Array.from(strip.querySelectorAll('.gallery-track a'));
+  if (links.length < 4) return;  // 枠の数より多くなければ一覧のまま見せる
 
-  const SPEED = 40;          // px/秒
-  const MAX_STEP_MS = 50;    // 1コマで進める時間の上限（タブが裏から戻ったときに飛ばない）
-  const RESUME_MS = 2000;    // 触り終わってから流れ直すまで
+  const INTERVAL_MS = 3000;
+  const TICK_MS = 250;
+  const narrow = window.matchMedia('(max-width: 768px)');
 
-  let setWidth = 0;          // 写真1組の幅（間隔を含む）
-  let pos = 0;               // scrollLeft は端末で丸められるので、小数の位置は自分で持つ
-  let last = 0;
-  let frame = 0;
-  let resync = true;         // 次に流すとき、今の scrollLeft から始める
+  const frames = [];         // {li, a, index}
+  let next = 0;              // 次に出す写真
+  let turn = 0;              // 次に入れ替える枠の順番
+  let waited = 0;
+  let timer = 0;
+  let loading = false;
   let hovering = false;
-  let touching = false;
-  let holdUntil = 0;
   let visible = false;
-  let stopped = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const stopped = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // 継ぎ目なく回すための複製。読み上げには元の1組だけを渡す
-  function addCopy() {
-    originals.forEach(li => {
-      const copy = li.cloneNode(true);
-      copy.setAttribute('aria-hidden', 'true');
-      copy.querySelectorAll('img').forEach(img => { img.alt = ''; });
-      track.appendChild(copy);
-    });
+  function takeNext() {
+    const i = next;
+    next = (next + 1) % links.length;
+    return i;
   }
 
-  function measure() {
-    const n = originals.length;
-    if (track.children.length === n) addCopy();
-    const w = track.children[n].offsetLeft - track.children[0].offsetLeft;
-    if (w <= 0) return;
-    // 1組ぶん進んだ所でも帯の右端まで写真があるように足す
-    while (track.children.length / n < 1 + Math.ceil(strip.clientWidth / w)) addCopy();
-    if (w !== setWidth) {
-      if (setWidth > 0) {
-        strip.scrollLeft = strip.scrollLeft / setWidth * w;  // 見ていた写真の位置を保つ
-        resync = true;
+  function makeImg(i) {
+    const thumb = links[i].querySelector('img');
+    const img = new Image();
+    img.alt = thumb.alt;
+    img.src = thumb.src;
+    return img;
+  }
+
+  function put(frame, i, img, fade) {
+    const old = Array.from(frame.a.children);
+    frame.index = i;
+    frame.a.href = links[i].href;
+    old.forEach(o => { o.alt = ''; });
+    if (fade) {
+      img.className = 'is-new';
+      img.addEventListener('animationend', () => old.forEach(o => o.remove()), { once: true });
+    } else {
+      old.forEach(o => o.remove());
+    }
+    frame.a.appendChild(img);
+  }
+
+  // 画面の幅に合わせて枠を足し引きする
+  function layout() {
+    const count = narrow.matches ? 2 : 3;
+    while (frames.length > count) frames.pop().li.remove();
+    while (frames.length < count) {
+      const li = document.createElement('li');
+      const a = document.createElement('a');
+      li.appendChild(a);
+      slots.appendChild(li);
+      const frame = { li, a, index: -1 };
+      frames.push(frame);
+      const i = takeNext();
+      put(frame, i, makeImg(i), false);
+    }
+    turn = 0;
+  }
+
+  // 左 → 右 → 真ん中 の順に入れ替える（スマホは左 → 右）
+  function swap() {
+    const order = frames.length === 3 ? [0, 2, 1] : [0, 1];
+    const frame = frames[order[turn % order.length]];
+    const i = takeNext();
+    const img = makeImg(i);
+    loading = true;
+    // 読み込みが済んでから入れ替える。読めない写真は飛ばす
+    img.decode().then(() => {
+      if (!paused() && frames.includes(frame)) {
+        put(frame, i, img, true);
+        turn++;
+      } else {
+        next = i;
       }
-      setWidth = w;
-    }
+    }, () => {}).then(() => { loading = false; });
   }
 
-  function hold() { holdUntil = performance.now() + RESUME_MS; }
-
-  function step(now) {
-    frame = requestAnimationFrame(step);
-    const dt = Math.min(Math.max(now - last, 0), MAX_STEP_MS);
-    last = now;
-    if (setWidth <= 0 || hovering || touching || now < holdUntil || strip.matches(':focus-visible')) {
-      resync = true;
-      return;
-    }
-    if (resync) {
-      pos = strip.scrollLeft;
-      resync = false;
-    }
-    pos = (pos + SPEED * dt / 1000) % setWidth;
-    strip.scrollLeft = pos;
+  function paused() {
+    return stopped || !visible || hovering || document.hidden || view.open || list.open
+      || !!slots.querySelector('a:focus-visible');
   }
 
-  // 画面の外・停止ボタンのときは requestAnimationFrame 自体を止める
+  function tick() {
+    if (loading) return;
+    if (paused()) { waited = 0; return; }
+    waited += TICK_MS;
+    if (waited >= INTERVAL_MS) { waited = 0; swap(); }
+  }
+
   function update() {
     const run = visible && !stopped;
-    if (run && !frame) {
-      last = performance.now();
-      resync = true;
-      frame = requestAnimationFrame(step);
-    } else if (!run && frame) {
-      cancelAnimationFrame(frame);
-      frame = 0;
+    if (run && !timer) {
+      waited = 0;
+      timer = setInterval(tick, TICK_MS);
+    } else if (!run && timer) {
+      clearInterval(timer);
+      timer = 0;
     }
-    toggle.textContent = stopped ? '写真を流す' : '写真の流れを止める';
   }
 
-  // タッチ端末は指を離した後も mouseenter が残るので、マウスのときだけ見る
-  strip.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') hovering = true; });
-  strip.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') hovering = false; });
-  // 指で送り始めると pointercancel が来るので、指は touch イベントで見る
-  strip.addEventListener('pointerdown', e => { if (e.pointerType !== 'touch') touching = true; });
-  ['pointerup', 'pointercancel'].forEach(type => window.addEventListener(type, e => {
-    if (touching && e.pointerType !== 'touch') { touching = false; hold(); }
-  }));
-  strip.addEventListener('touchstart', () => { touching = true; }, { passive: true });
-  ['touchend', 'touchcancel'].forEach(type => window.addEventListener(type, e => {
-    if (touching && e.touches.length === 0) { touching = false; hold(); }
-  }));
-  strip.addEventListener('wheel', hold, { passive: true });
-  // 指を離した後の惰性のスクロールが続くあいだは、待ち時間を延ばす
-  strip.addEventListener('scroll', () => {
-    if (performance.now() < holdUntil) hold();
-  }, { passive: true });
+  // タッチ端末は指を離した後も enter が残るので、マウスのときだけ見る
+  slots.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') hovering = true; });
+  slots.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') hovering = false; });
 
-  toggle.addEventListener('click', () => {
-    stopped = !stopped;
-    update();
+  // 写真を押したら大きい画像を開く。大きい画像はこのとき初めて読み込む
+  const viewImg = document.getElementById('photoViewImg');
+  let shown = 0;
+  function show(i) {
+    shown = (i + links.length) % links.length;
+    const mine = shown;
+    const thumb = links[mine].querySelector('img');
+    viewImg.style.setProperty('--r', thumb.getAttribute('width') / thumb.getAttribute('height'));
+    viewImg.alt = thumb.alt;
+    viewImg.src = thumb.src;  // 読み込みが済むまでは小さい画像を引き伸ばして見せる
+    const large = new Image();
+    large.onload = () => { if (view.open && shown === mine) viewImg.src = large.src; };
+    large.src = links[mine].href;
+  }
+  // 拡大か一覧が開いている間は、後ろのページを動かさない
+  function lockPage() {
+    document.documentElement.classList.toggle('is-photo-open', view.open || list.open);
+  }
+  function openOnClick(box, indexOf) {
+    box.addEventListener('click', e => {
+      const a = e.target.closest('a');
+      if (!a || e.ctrlKey || e.metaKey || e.shiftKey || !view.showModal) return;
+      e.preventDefault();
+      view.showModal();
+      lockPage();
+      show(indexOf(a));
+    });
+  }
+  openOnClick(slots, a => frames.find(f => f.a === a).index);
+  openOnClick(grid, a => Array.from(grid.children).indexOf(a.parentElement));
+
+  // 一覧。初めて開いたときに中身を作る
+  more.addEventListener('click', () => {
+    if (!grid.children.length) links.forEach(a => grid.appendChild(a.parentElement.cloneNode(true)));
+    list.showModal();
+    list.scrollTop = 0;
+    lockPage();
+  });
+  list.addEventListener('click', e => {
+    if (e.target === list || e.target.closest('.photo-list-close')) list.close();
+  });
+  list.addEventListener('close', lockPage);
+  view.querySelector('.photo-view-prev').addEventListener('click', () => show(shown - 1));
+  view.querySelector('.photo-view-next').addEventListener('click', () => show(shown + 1));
+  // 写真の外か × を押したら閉じる（Esc はブラウザが閉じる）
+  view.addEventListener('click', e => {
+    if (e.target === view || e.target.closest('.photo-view-close')) view.close();
+  });
+  view.addEventListener('keydown', e => {
+    if (e.key === 'ArrowLeft') show(shown - 1);
+    if (e.key === 'ArrowRight') show(shown + 1);
+  });
+  view.addEventListener('close', () => {
+    lockPage();
+    if (slots.contains(document.activeElement)) document.activeElement.blur();  // 残すと切り替えが止まったままになる
+    hovering = slots.matches(':hover') && window.matchMedia('(hover: hover)').matches;
   });
 
   new IntersectionObserver(entries => {
     visible = entries[entries.length - 1].isIntersecting;
     update();
-  }).observe(strip);
+  }).observe(slots);
 
-  window.addEventListener('resize', measure);
-  measure();
+  narrow.addEventListener('change', layout);
+  layout();
+  strip.hidden = true;
+  slots.hidden = false;
   update();
-  toggle.hidden = false;
+  more.hidden = !list.showModal;
 })();

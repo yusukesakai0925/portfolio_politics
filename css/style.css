@@ -981,8 +981,18 @@ section[id] { scroll-margin-top: var(--head-h); }
 .funds-flow .sankey-svg { display: block; margin: 0 auto; }
 .funds-flow .sankey-legend { display: flex; justify-content: space-between; padding: 4px 10px 6px; font-size: 11px; color: #8898aa; font-family: sans-serif; user-select: none; }
 
-/* 07 ギャラリー: 写真の帯も他のセクションと同じ幅に収め、左右の端は地の色へぼかして消す。
-   自動で流す処理は js/script.js。JS が動かなくても overflow-x で横に送れる。 */
+/* 07 写真: 横に並べた枠（PC 3つ・スマホ 2つ）の写真を1枚ずつ入れ替える。処理は js/script.js */
+.gallery-slots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.gallery-slots[hidden], .gallery-strip[hidden] { display: none; }
+.gallery-slots a { display: block; position: relative; aspect-ratio: 1; overflow: hidden; border-radius: 2px; background: var(--line); cursor: zoom-in; }
+.gallery-slots a:focus-visible { outline: 3px solid var(--brass-bright); outline-offset: 2px; }
+.gallery-slots img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: 50% 30%; }
+/* 自撮りの2枚は顔が下にあるので、切り抜く位置を下げる */
+:is(.gallery-slots, .photo-list-grid) img:is([src*="0efe3d40"], [src*="a460f159"]) { object-position: 50% 80%; }
+.gallery-slots img.is-new { animation: gallery-in 1.4s ease-in-out both; }
+@keyframes gallery-in { from { opacity: 0; } }
+
+/* JS が動かないときの写真の一覧。横に送って見る */
 .gallery-strip {
   --fade: 120px;
   overflow-x: auto;
@@ -995,8 +1005,10 @@ section[id] { scroll-margin-top: var(--head-h); }
 .gallery-strip:focus-visible { outline: 2px solid var(--brass-bright); outline-offset: -2px; } /* 外側はぼかしで消えるので内側に引く */
 .gallery-track { display: flex; gap: 12px; width: max-content; }
 .gallery-track li { flex: none; background: var(--line); border-radius: 2px; overflow: hidden; }
+.gallery-track a { display: block; cursor: zoom-in; }
+.gallery-track a:focus-visible { outline: 3px solid var(--brass-bright); outline-offset: -3px; }
 .gallery-track img { width: auto; height: 300px; max-width: none; }
-.section-gallery > .gallery-toggle {
+.section-gallery > .gallery-more {
   display: block;
   width: fit-content;
   margin: 20px auto 0;
@@ -1009,8 +1021,78 @@ section[id] { scroll-margin-top: var(--head-h); }
   border-radius: 2px;
   cursor: pointer;
 }
-.section-gallery > .gallery-toggle:hover { color: var(--ink); border-color: var(--ink); }
-.section-gallery > .gallery-toggle[hidden] { display: none; }
+.section-gallery > .gallery-more:hover { color: var(--ink); border-color: var(--ink); }
+.section-gallery > .gallery-more[hidden] { display: none; }
+
+/* 「他の写真を見る」で開く一覧。中身は js/script.js が開いたときに作る */
+.photo-list {
+  width: min(1100px, 100vw - 48px);
+  height: calc(100vh - 48px);
+  height: calc(100svh - 48px);
+  max-width: none;
+  max-height: none;
+  margin: auto;
+  padding: 0;
+  border: 0;
+  border-radius: 2px;
+  background: #fff;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.photo-list::backdrop { background: rgba(11, 16, 32, 0.8); }
+.photo-list-head { position: sticky; top: 0; z-index: 1; display: flex; align-items: center; justify-content: space-between; padding: 12px 12px 12px 24px; background: #fff; border-bottom: 1px solid var(--line); }
+.photo-list-title { margin: 0; font-weight: 700; color: var(--ink); }
+.photo-list-close { width: 44px; height: 44px; padding: 10px; color: var(--ink); background: transparent; border: 0; cursor: pointer; }
+.photo-list-close svg { display: block; width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
+.photo-list-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 0; padding: 24px; list-style: none; }
+.photo-list-grid a { display: block; aspect-ratio: 1; overflow: hidden; border-radius: 2px; background: var(--line); cursor: zoom-in; }
+.photo-list-grid a:focus-visible, .photo-list-close:focus-visible { outline: 3px solid var(--brass-bright); outline-offset: 2px; }
+.photo-list-grid img { display: block; width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: 50% 30%; }
+
+/* 写真を押したときの拡大表示。--r は縦横比（js/script.js が写真ごとに入れる） */
+.photo-view {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+.photo-view[open] { display: flex; align-items: center; justify-content: center; }
+.photo-view::backdrop { background: rgba(11, 16, 32, 0.92); }
+.photo-view img {
+  width: min(1400px, 100vw - 160px, (100vh - 80px) * var(--r, 1));
+  width: min(1400px, 100vw - 160px, (100svh - 80px) * var(--r, 1));
+  height: auto;
+  aspect-ratio: var(--r, 1);
+}
+.photo-view button {
+  position: absolute;
+  width: 48px;
+  height: 48px;
+  padding: 12px;
+  color: #fff;
+  background: rgba(11, 16, 32, 0.6);
+  border: 0;
+  border-radius: 50%;
+  cursor: pointer;
+}
+.photo-view button:focus-visible { outline: 2px solid #fff; }
+.photo-view svg { display: block; width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.photo-view-close { top: 12px; right: 16px; }
+.photo-view-prev { left: 16px; top: calc(50% - 24px); }
+.photo-view-next { right: 16px; top: calc(50% - 24px); }
+html.is-photo-open { overflow: hidden; }
+@media (max-width: 768px) {
+  .photo-view img {
+    width: min(100vw - 24px, (100vh - 170px) * var(--r, 1));
+    width: min(100vw - 24px, (100svh - 170px) * var(--r, 1));
+  }
+  .photo-view-prev, .photo-view-next { top: auto; bottom: 20px; }
+  .photo-view-prev { left: calc(50% - 64px); }
+  .photo-view-next { right: calc(50% - 64px); }
+}
 
 /* ナビが8項目になるぶんの手当て: 幅1080px以下は間隔を詰め、スマホは全項目が出る高さにする */
 @media (min-width: 769px) and (max-width: 1080px) {
@@ -1024,7 +1106,11 @@ section[id] { scroll-margin-top: var(--head-h); }
   .brand { white-space: nowrap; flex: none; }
 }
 @media (max-width: 768px) {
+  .gallery-slots { grid-template-columns: repeat(2, 1fr); gap: 8px; }
   .gallery-strip { --fade: 48px; }
   .gallery-track img { height: 210px; }
+  .photo-list { width: 100vw; height: 100vh; height: 100svh; border-radius: 0; }
+  .photo-list-head { padding: 8px 8px 8px 16px; }
+  .photo-list-grid { grid-template-columns: repeat(3, 1fr); gap: 6px; padding: 12px; }
   .site-nav.open { max-height: calc(100svh - var(--head-h)); overflow-y: auto; }
 }
