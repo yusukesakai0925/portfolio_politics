@@ -980,3 +980,51 @@ section[id] { scroll-margin-top: var(--head-h); }
 .funds-flow .sankey-wrap { width: 100%; overflow-x: auto; background: var(--paper-tint); border: 1px solid var(--line); border-radius: 2px; padding: 8px 0 4px; }
 .funds-flow .sankey-svg { display: block; margin: 0 auto; }
 .funds-flow .sankey-legend { display: flex; justify-content: space-between; padding: 4px 10px 6px; font-size: 11px; color: #8898aa; font-family: sans-serif; user-select: none; }
+
+/* 07 ギャラリー: 写真の帯も他のセクションと同じ幅に収め、左右の端は地の色へぼかして消す。
+   自動で流す処理は js/script.js。JS が動かなくても overflow-x で横に送れる。 */
+.gallery-strip {
+  --fade: 120px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain; /* 端まで送ったときにブラウザの「戻る」を起こさない */
+  scrollbar-width: none;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 var(--fade), #000 calc(100% - var(--fade)), transparent);
+  mask-image: linear-gradient(to right, transparent, #000 var(--fade), #000 calc(100% - var(--fade)), transparent);
+}
+.gallery-strip::-webkit-scrollbar { display: none; }
+.gallery-strip:focus-visible { outline: 2px solid var(--brass-bright); outline-offset: -2px; } /* 外側はぼかしで消えるので内側に引く */
+.gallery-track { display: flex; gap: 12px; width: max-content; }
+.gallery-track li { flex: none; background: var(--line); border-radius: 2px; overflow: hidden; }
+.gallery-track img { width: auto; height: 300px; max-width: none; }
+.section-gallery > .gallery-toggle {
+  display: block;
+  width: fit-content;
+  margin: 20px auto 0;
+  padding: 0.6em 1.4em;
+  font-family: var(--font-sans);
+  font-size: 0.84rem;
+  color: var(--text-dim);
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  cursor: pointer;
+}
+.section-gallery > .gallery-toggle:hover { color: var(--ink); border-color: var(--ink); }
+.section-gallery > .gallery-toggle[hidden] { display: none; }
+
+/* ナビが8項目になるぶんの手当て: 幅1080px以下は間隔を詰め、スマホは全項目が出る高さにする */
+@media (min-width: 769px) and (max-width: 1080px) {
+  .site-nav { gap: 14px; }
+}
+/* タブレット幅は番号を外して字を詰め、1行に収める */
+@media (min-width: 769px) and (max-width: 960px) {
+  .site-nav { gap: 12px; }
+  .site-nav a { font-size: 0.78rem; letter-spacing: 0; white-space: nowrap; }
+  .site-nav .nav-index { display: none; }
+  .brand { white-space: nowrap; flex: none; }
+}
+@media (max-width: 768px) {
+  .gallery-strip { --fade: 48px; }
+  .gallery-track img { height: 210px; }
+  .site-nav.open { max-height: calc(100svh - var(--head-h)); overflow-y: auto; }
+}

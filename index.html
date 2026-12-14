@@ -37,7 +37,7 @@
   <!-- AI向けのサイト要約（llms.txt）。rel="alternate" で機械可読な別形式として案内する -->
   <link rel="alternate" type="text/plain" title="llms.txt" href="llms.txt">
 
-  <link rel="stylesheet" href="css/style.css?v=20261116a">
+  <link rel="stylesheet" href="css/style.css?v=20261214g">
   <!-- Font Awesome: Xアイコン fa-x-twitter は 6.4.2 で追加されたため 6.0.0 では表示されない。6.7.2 に更新 -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
 
@@ -69,7 +69,8 @@
           <li><a href="#report"><span class="nav-index">04</span>活動報告</a></li>
           <li><a href="#seiji-shikin"><span class="nav-index">05</span>政治資金</a></li>
           <li><a href="#meyasubako"><span class="nav-index">06</span>AIインタビュー</a></li>
-          <li><a href="#contact"><span class="nav-index">07</span>お問い合わせ</a></li>
+          <li id="navGallery"><a href="#gallery"><span class="nav-index">07</span>ギャラリー</a></li>
+          <li><a href="#contact"><span class="nav-index">08</span>お問い合わせ</a></li>
         </ul>
       </nav>
       <button class="hamburger" id="hamburger" aria-label="メニュー" aria-controls="navMenu" aria-expanded="false">
@@ -352,10 +353,52 @@
       </div>
     </section>
 
-    <!-- 07 お問い合わせ -->
-    <section id="contact" class="section">
+    <!-- 07 ギャラリー -->
+    <section id="gallery" class="section section-gallery">
       <header class="sec-head">
         <span class="sec-index">07</span>
+        <h2 class="sec-title">ギャラリー</h2>
+        <span class="sec-en" aria-hidden="true">GALLERY</span>
+      </header>
+      <div class="gallery-strip" id="galleryStrip" tabindex="0" role="region" aria-label="写真（横にスクロールできます）">
+        <ul class="gallery-track">
+          <!-- gallery:start -->
+          <li><img src="images/gallery/01-8d9e68be.webp" width="480" height="640" loading="lazy" decoding="async" alt="街頭でマイクを持って話す酒井ゆうすけ"></li>
+          <li><img src="images/gallery/02-295ce720.webp" width="482" height="640" loading="lazy" decoding="async" alt="拡声機を肩に掛けた後ろ姿と時計台"></li>
+          <li><img src="images/gallery/03-ae44dea9.webp" width="482" height="640" loading="lazy" decoding="async" alt="生け垣のそばでマイクを持って話す酒井ゆうすけ"></li>
+          <li><img src="images/gallery/04-25a8451b.webp" width="480" height="640" loading="lazy" decoding="async" alt="駅前の歩道で手を上げて話す酒井ゆうすけ"></li>
+          <li><img src="images/gallery/05-1925bdf1.webp" width="482" height="640" loading="lazy" decoding="async" alt="青空の下でマイクを持って話す酒井ゆうすけ"></li>
+          <li><img src="images/gallery/06-ccba5b78.webp" width="482" height="640" loading="lazy" decoding="async" alt="街の一角でマイクを持って話す酒井ゆうすけ"></li>
+          <li><img src="images/gallery/07-12bbc675.webp" width="850" height="640" loading="lazy" decoding="async" alt="曇り空の下、集まった人の前で話す酒井ゆうすけ"></li>
+          <li><img src="images/gallery/08-32ba0173.webp" width="480" height="640" loading="lazy" decoding="async" alt="両手を上げて笑う酒井ゆうすけ"></li>
+          <li><img src="images/gallery/09-501e2a3f.webp" width="480" height="640" loading="lazy" decoding="async" alt="桜の花"></li>
+          <li><img src="images/gallery/10-e6cf0b9c.webp" width="774" height="640" loading="lazy" decoding="async" alt="五月祭の看板の前で両手を広げる酒井ゆうすけ"></li>
+          <li><img src="images/gallery/11-c68a4d5f.webp" width="853" height="640" loading="lazy" decoding="async" alt="すみだ川の看板と東京スカイツリー"></li>
+          <li><img src="images/gallery/12-bbbabbdd.webp" width="480" height="640" loading="lazy" decoding="async" alt="ヘッドマイクを着けて街頭で話す酒井ゆうすけ"></li>
+          <li><img src="images/gallery/13-6b9575ac.webp" width="961" height="640" loading="lazy" decoding="async" alt="盆踊りの会場で振り返る酒井ゆうすけ"></li>
+          <li><img src="images/gallery/14-0a4d1f7c.webp" width="426" height="640" loading="lazy" decoding="async" alt="ちょうちんの明かりの下で踊る酒井ゆうすけ"></li>
+          <li><img src="images/gallery/15-07b2792b.webp" width="482" height="640" loading="lazy" decoding="async" alt="バーのカウンターに立つ酒井ゆうすけ"></li>
+          <li><img src="images/gallery/16-0efe3d40.webp" width="480" height="640" loading="lazy" decoding="async" alt="テントが並ぶ催しの会場での自撮り"></li>
+          <li><img src="images/gallery/17-aaa805c0.webp" width="361" height="640" loading="lazy" decoding="async" alt="シャッターの前でヘッドマイクを着けて話す酒井ゆうすけ"></li>
+          <li><img src="images/gallery/18-017ccd9c.webp" width="480" height="640" loading="lazy" decoding="async" alt="宇宙飛行士の形をしたみこしの前で手を上げる酒井ゆうすけ"></li>
+          <li><img src="images/gallery/19-59be24f1.webp" width="853" height="640" loading="lazy" decoding="async" alt="藝祭の看板の前で手を広げる酒井ゆうすけ"></li>
+          <li><img src="images/gallery/20-1b599d4e.webp" width="853" height="640" loading="lazy" decoding="async" alt="道で休む猫"></li>
+          <li><img src="images/gallery/21-a460f159.webp" width="480" height="640" loading="lazy" decoding="async" alt="駅伝発祥の地の碑の前での自撮り"></li>
+          <li><img src="images/gallery/22-893a663a.webp" width="853" height="640" loading="lazy" decoding="async" alt="ノートPCを前に話す酒井ゆうすけ"></li>
+          <li><img src="images/gallery/23-63e738d3.webp" width="853" height="640" loading="lazy" decoding="async" alt="会議室で開いた勉強会の様子"></li>
+          <li><img src="images/gallery/24-84e7170d.webp" width="853" height="640" loading="lazy" decoding="async" alt="スクリーンを使った勉強会の様子"></li>
+          <li><img src="images/gallery/25-10100479.webp" width="480" height="640" loading="lazy" decoding="async" alt="11月祭の看板"></li>
+          <li><img src="images/gallery/26-1c11cda8.webp" width="480" height="640" loading="lazy" decoding="async" alt="荷物が並ぶ市場を見下ろす窓の前に立つ酒井ゆうすけ"></li>
+          <!-- gallery:end -->
+        </ul>
+      </div>
+      <button type="button" class="gallery-toggle" id="galleryToggle" hidden>写真の流れを止める</button>
+    </section>
+
+    <!-- 08 お問い合わせ -->
+    <section id="contact" class="section">
+      <header class="sec-head">
+        <span class="sec-index">08</span>
         <h2 class="sec-title">お問い合わせ</h2>
         <span class="sec-en" aria-hidden="true">CONTACT</span>
       </header>
@@ -468,7 +511,7 @@
     </div>
   </footer>
 
-  <script src="js/script.js"></script>
+  <script src="js/script.js?v=20261214g"></script>
   <script src="seiji-shikin/sankey.js"></script>
   <script>
   // 「05 政治資金」に収支フロー図を埋め込む（数字は /seiji-shikin/data.json。詳細ページと同じ描画コード）

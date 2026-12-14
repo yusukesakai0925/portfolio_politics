@@ -213,3 +213,123 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
     }
   });
 });
+
+/* ===========================
+   Gallery strip
+   （写真の帯を右から左へ流す。スマホで指でも送れるよう、CSSアニメーションではなく
+     scrollLeft を進める。写真が0枚なら何もしない）
+=========================== */
+(function () {
+  const strip = document.getElementById('galleryStrip');
+  const toggle = document.getElementById('galleryToggle');
+  if (!strip || !toggle) return;
+  const track = strip.querySelector('.gallery-track');
+  const originals = Array.from(track.children);
+  if (originals.length === 0) return;
+
+  const SPEED = 40;          // px/秒
+  const MAX_STEP_MS = 50;    // 1コマで進める時間の上限（タブが裏から戻ったときに飛ばない）
+  const RESUME_MS = 2000;    // 触り終わってから流れ直すまで
+
+  let setWidth = 0;          // 写真1組の幅（間隔を含む）
+  let pos = 0;               // scrollLeft は端末で丸められるので、小数の位置は自分で持つ
+  let last = 0;
+  let frame = 0;
+  let resync = true;         // 次に流すとき、今の scrollLeft から始める
+  let hovering = false;
+  let touching = false;
+  let holdUntil = 0;
+  let visible = false;
+  let stopped = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // 継ぎ目なく回すための複製。読み上げには元の1組だけを渡す
+  function addCopy() {
+    originals.forEach(li => {
+      const copy = li.cloneNode(true);
+      copy.setAttribute('aria-hidden', 'true');
+      copy.querySelectorAll('img').forEach(img => { img.alt = ''; });
+      track.appendChild(copy);
+    });
+  }
+
+  function measure() {
+    const n = originals.length;
+    if (track.children.length === n) addCopy();
+    const w = track.children[n].offsetLeft - track.children[0].offsetLeft;
+    if (w <= 0) return;
+    // 1組ぶん進んだ所でも帯の右端まで写真があるように足す
+    while (track.children.length / n < 1 + Math.ceil(strip.clientWidth / w)) addCopy();
+    if (w !== setWidth) {
+      if (setWidth > 0) {
+        strip.scrollLeft = strip.scrollLeft / setWidth * w;  // 見ていた写真の位置を保つ
+        resync = true;
+      }
+      setWidth = w;
+    }
+  }
+
+  function hold() { holdUntil = performance.now() + RESUME_MS; }
+
+  function step(now) {
+    frame = requestAnimationFrame(step);
+    const dt = Math.min(Math.max(now - last, 0), MAX_STEP_MS);
+    last = now;
+    if (setWidth <= 0 || hovering || touching || now < holdUntil || strip.matches(':focus-visible')) {
+      resync = true;
+      return;
+    }
+    if (resync) {
+      pos = strip.scrollLeft;
+      resync = false;
+    }
+    pos = (pos + SPEED * dt / 1000) % setWidth;
+    strip.scrollLeft = pos;
+  }
+
+  // 画面の外・停止ボタンのときは requestAnimationFrame 自体を止める
+  function update() {
+    const run = visible && !stopped;
+    if (run && !frame) {
+      last = performance.now();
+      resync = true;
+      frame = requestAnimationFrame(step);
+    } else if (!run && frame) {
+      cancelAnimationFrame(frame);
+      frame = 0;
+    }
+    toggle.textContent = stopped ? '写真を流す' : '写真の流れを止める';
+  }
+
+  // タッチ端末は指を離した後も mouseenter が残るので、マウスのときだけ見る
+  strip.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') hovering = true; });
+  strip.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') hovering = false; });
+  // 指で送り始めると pointercancel が来るので、指は touch イベントで見る
+  strip.addEventListener('pointerdown', e => { if (e.pointerType !== 'touch') touching = true; });
+  ['pointerup', 'pointercancel'].forEach(type => window.addEventListener(type, e => {
+    if (touching && e.pointerType !== 'touch') { touching = false; hold(); }
+  }));
+  strip.addEventListener('touchstart', () => { touching = true; }, { passive: true });
+  ['touchend', 'touchcancel'].forEach(type => window.addEventListener(type, e => {
+    if (touching && e.touches.length === 0) { touching = false; hold(); }
+  }));
+  strip.addEventListener('wheel', hold, { passive: true });
+  // 指を離した後の惰性のスクロールが続くあいだは、待ち時間を延ばす
+  strip.addEventListener('scroll', () => {
+    if (performance.now() < holdUntil) hold();
+  }, { passive: true });
+
+  toggle.addEventListener('click', () => {
+    stopped = !stopped;
+    update();
+  });
+
+  new IntersectionObserver(entries => {
+    visible = entries[entries.length - 1].isIntersecting;
+    update();
+  }).observe(strip);
+
+  window.addEventListener('resize', measure);
+  measure();
+  update();
+  toggle.hidden = false;
+})();
