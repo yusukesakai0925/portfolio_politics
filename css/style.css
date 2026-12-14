@@ -40,7 +40,7 @@ body {
   background: var(--paper);
   color: var(--text);
   line-height: 1.9;
-  font-size: 0.97rem; /* rem化: ブラウザの文字サイズ設定が有効になる。既定16px環境で15.52px≒現状同じ（F-12対応）*/
+  font-size: 1rem;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -475,7 +475,7 @@ section[id] { scroll-margin-top: var(--head-h); }
 }
 
 .about-message {
-  font-size: 0.97rem;
+  font-size: 1rem;
   line-height: 2.15;
   margin-bottom: 30px;
 }
