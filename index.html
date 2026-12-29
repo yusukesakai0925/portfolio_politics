@@ -61,15 +61,15 @@
       <nav aria-label="メインナビゲーション">
         <ul class="site-nav" id="navMenu">
           <li><a href="#about"><span class="nav-index">01</span>プロフィール</a></li>
-          <li><a href="#beliefs"><span class="nav-index">02</span>ポリシー</a></li>
+          <li id="navGallery"><a href="#gallery"><span class="nav-index">02</span>写真</a></li>
+          <li><a href="#beliefs"><span class="nav-index">03</span>ポリシー</a></li>
           <!-- 政策・ビジョンは現行サイト同様、公開まで非表示
           <li><a href="#vision">政策・ビジョン</a></li>
           -->
-          <li><a href="#career"><span class="nav-index">03</span>経歴</a></li>
-          <li><a href="#report"><span class="nav-index">04</span>活動報告</a></li>
-          <li><a href="#seiji-shikin"><span class="nav-index">05</span>政治資金</a></li>
-          <li><a href="#meyasubako"><span class="nav-index">06</span>AIインタビュー</a></li>
-          <li id="navGallery"><a href="#gallery"><span class="nav-index">07</span>写真</a></li>
+          <li><a href="#career"><span class="nav-index">04</span>経歴</a></li>
+          <li><a href="#report"><span class="nav-index">05</span>活動報告</a></li>
+          <li><a href="#seiji-shikin"><span class="nav-index">06</span>政治資金</a></li>
+          <li><a href="#meyasubako"><span class="nav-index">07</span>AIインタビュー</a></li>
           <li><a href="#contact"><span class="nav-index">08</span>お問い合わせ</a></li>
         </ul>
       </nav>
@@ -155,208 +155,10 @@
       </div>
     </section>
 
-    <!-- 02 ポリシー: カードではなく、大きな明朝数字＋罫線のエディトリアルなリスト -->
-    <section id="beliefs" class="section section-tinted">
-      <header class="sec-head">
-        <span class="sec-index">02</span>
-        <h2 class="sec-title">ポリシー</h2>
-        <span class="sec-en" aria-hidden="true">POLICY</span>
-      </header>
-
-      <ol class="beliefs-list">
-        <li class="belief-item">
-          <span class="belief-no" aria-hidden="true">1</span>
-          <div class="belief-body">
-            <h3>誠実に、客観的に</h3>
-            <p>エビデンスと対話で動く。権威や安易な造語に頼らず、複雑な現実をそのまま扱う。</p>
-          </div>
-        </li>
-        <li class="belief-item">
-          <span class="belief-no" aria-hidden="true">2</span>
-          <div class="belief-body">
-            <h3>民主主義の作法を守る</h3>
-            <p>熟議を重ね、網羅的に検討する。圧力や不透明な力に頼らず、議会という公の場での対話を尽くし、一人ひとりの尊厳を何より大切にする。</p>
-          </div>
-        </li>
-        <li class="belief-item">
-          <span class="belief-no" aria-hidden="true">3</span>
-          <div class="belief-body">
-            <h3>論争を厭わず、されど敬意は忘れず</h3>
-            <p>対立意見を尊重し、たとえ極端な主張であっても、まずは冷笑せず耳を傾ける。その人自身を否定の対象にせず、罵倒・揚げ足取り・決めつけはしない。</p>
-          </div>
-        </li>
-        <li class="belief-item">
-          <span class="belief-no" aria-hidden="true">4</span>
-          <div class="belief-body">
-            <h3>可能性を信じる</h3>
-            <p>できないと決めつけず、あらゆる選択肢を探り続ける。安易な前例踏襲に逃げず、好奇心を持って、より面白いアイデアを追求する。</p>
-          </div>
-        </li>
-        <li class="belief-item">
-          <span class="belief-no" aria-hidden="true">5</span>
-          <div class="belief-body">
-            <h3>AIとともに、人間らしく</h3>
-            <p>地域に根ざした文化を育み、テクノロジーとともに自由で多様な未来を作り続ける。</p>
-          </div>
-        </li>
-      </ol>
-    </section>
-
-    <!-- 政策・ビジョンセクション: 現行サイト同様、内容公開まで非表示（XXXXのまま。創作して埋めない） -->
-    <!--
-    <section id="vision" class="section">
-      <header class="sec-head">
-        <span class="sec-index">--</span>
-        <h2 class="sec-title">政策・ビジョン</h2>
-        <span class="sec-en">VISION</span>
-      </header>
-      <p>XXXX</p>
-    </section>
-    -->
-
-    <!-- 03 経歴: 座標軸のような1本の細線に、モノスペースの年号を打点するタイムライン -->
-    <section id="career" class="section">
-      <header class="sec-head">
-        <span class="sec-index">03</span>
-        <h2 class="sec-title">経歴</h2>
-        <span class="sec-en" aria-hidden="true">CAREER</span>
-      </header>
-
-      <div class="career-columns">
-        <div class="timeline-wrap">
-          <h3 class="career-subtitle">学歴・職歴</h3>
-          <ol class="timeline">
-            <li class="timeline-item">
-              <span class="timeline-year">2017–2021</span>
-              <div class="timeline-body">
-                <h4>京都大学 理学部</h4>
-                <p>物理学・宇宙物理学系。卒業研究「BROS elliptical populationにおけるSED」。</p>
-              </div>
-            </li>
-            <li class="timeline-item">
-              <span class="timeline-year">2021–2024</span>
-              <div class="timeline-body">
-                <h4>東京大学大学院 理学系研究科</h4>
-                <p>天文学専攻、修士課程修了。修士論文「初代星星団: 個数・質量分布のStreaming Velocity依存性」。</p>
-              </div>
-            </li>
-            <li class="timeline-item">
-              <span class="timeline-year">2024–</span>
-              <div class="timeline-body">
-                <h4>金融系ITコンサルティング会社</h4>
-                <p>ITコンサルタントとして金融系ITシステム開発・クラウド移行などの大規模プロジェクトに従事。</p>
-              </div>
-            </li>
-            <li class="timeline-item timeline-item--current">
-              <span class="timeline-year">2026.01</span>
-              <div class="timeline-body">
-                <h4>衆議院議員選挙（京都2区・比例近畿ブロック）立候補</h4>
-                <p>次世代政治家として京都2区・比例近畿ブロックから立候補。11,178票を獲得。</p>
-              </div>
-            </li>
-          </ol>
-        </div>
-
-        <aside class="cert-wrap">
-          <h3 class="career-subtitle">保有資格</h3>
-          <ul class="cert-list">
-            <li>応用情報技術者</li>
-            <li>統計検定準1級</li>
-            <li>AWS Cloud Practitioner</li>
-            <li>ファイナンシャルプランナー2級</li>
-            <li>証券外務員一種</li>
-            <li>高等学校教諭一種免許状（情報）</li>
-            <li>賃貸不動産経営管理士</li>
-            <li>京都・観光文化検定3級</li>
-          </ul>
-        </aside>
-      </div>
-    </section>
-
-    <!-- 04 活動報告: note RSS（allorigins経由）。取得失敗時は必ずnoteリンクのfallbackを表示 -->
-    <section id="report" class="section section-tinted">
-      <header class="sec-head">
-        <span class="sec-index">04</span>
-        <h2 class="sec-title">活動報告</h2>
-        <span class="sec-en" aria-hidden="true">REPORT</span>
-      </header>
-
-      <div id="reportFeed" class="note-feed" aria-busy="true">
-        <div class="note-loading">
-          <i class="fas fa-spinner fa-spin" aria-hidden="true"></i> 記事を読み込み中...
-        </div>
-      </div>
-      <!-- 読み込みの成否を読み上げるための領域。画面には出さず、短い一文だけを通知する
-           （記事一覧そのものを role="status" にすると全6件が丸ごと読み上げられてしまうため） -->
-      <p id="reportFeedStatus" class="visually-hidden" role="status"></p>
-      <div class="note-link-wrap">
-        <a href="https://note.com/yusukesakai_log" target="_blank" rel="noopener" class="btn btn-line">
-          <i class="fas fa-book-open" aria-hidden="true"></i> noteをもっと見る
-        </a>
-      </div>
-    </section>
-
-    <!-- 05 政治資金 -->
-    <section id="seiji-shikin" class="section">
-      <header class="sec-head">
-        <span class="sec-index">05</span>
-        <h2 class="sec-title">政治資金</h2>
-        <span class="sec-en" aria-hidden="true">POLITICAL FUNDS</span>
-      </header>
-      <p class="sec-sub">2026年衆院選（京都2区）の選挙運動費用収支報告書の記載をもとに、収入・支出の流れと取引の一覧を公開しています。</p>
-      <figure class="funds-flow">
-        <div class="sankey-wrap" id="top-sankey"></div>
-      </figure>
-      <div class="note-link-wrap">
-        <a href="/seiji-shikin/" class="btn btn-line">
-          <i class="fas fa-yen-sign" aria-hidden="true"></i> 詳細はこちら
-        </a>
-      </div>
-    </section>
-
-    <!-- 06 AIインタビュー -->
-    <section id="meyasubako" class="section section-tinted">
-      <header class="sec-head">
-        <span class="sec-index">06</span>
-        <h2 class="sec-title">AIインタビュー</h2>
-        <span class="sec-en" aria-hidden="true">AI INTERVIEW</span>
-      </header>
-      <p class="sec-sub">テーマを選んで、AIの質問に答えるだけ。役所の手続きのオンライン化から、酒井勇輔へのご意見まで、いただいた声には酒井が目を通し、政策と活動に生かします。</p>
-
-      <ol class="meyasu-steps" aria-label="利用の流れ">
-        <li class="meyasu-step">
-          <span class="meyasu-step-num" aria-hidden="true">01</span>
-          <i class="fas fa-list-ul meyasu-step-icon" aria-hidden="true"></i>
-          <span class="meyasu-step-title">テーマを選ぶ</span>
-          <span class="meyasu-step-desc">役所の手続き／酒井へのご意見</span>
-        </li>
-        <li class="meyasu-step">
-          <span class="meyasu-step-num" aria-hidden="true">02</span>
-          <i class="fas fa-comments meyasu-step-icon" aria-hidden="true"></i>
-          <span class="meyasu-step-title">AIと話す</span>
-          <span class="meyasu-step-desc">数分の聞き取り・要約を確認して送信</span>
-        </li>
-        <li class="meyasu-step">
-          <span class="meyasu-step-num" aria-hidden="true">03</span>
-          <i class="fas fa-bullhorn meyasu-step-icon" aria-hidden="true"></i>
-          <span class="meyasu-step-title">公開・回答へ</span>
-          <span class="meyasu-step-desc">酒井が確認して掲載</span>
-        </li>
-      </ol>
-      <div class="note-link-wrap">
-        <a href="https://sakai-densuke.tail01143c.ts.net/meyasubako/" target="_blank" rel="noopener" class="btn btn-line">
-          <i class="fas fa-comment-alt" aria-hidden="true"></i> インタビューを受ける
-        </a>
-        <a href="https://sakai-densuke.tail01143c.ts.net/meyasubako/posts" target="_blank" rel="noopener" class="btn btn-line">
-          <i class="fas fa-list" aria-hidden="true"></i> みんなの投稿を見る
-        </a>
-      </div>
-    </section>
-
-    <!-- 07 写真 -->
+    <!-- 02 写真 -->
     <section id="gallery" class="section section-gallery">
       <header class="sec-head">
-        <span class="sec-index">07</span>
+        <span class="sec-index">02</span>
         <h2 class="sec-title">写真</h2>
         <span class="sec-en" aria-hidden="true">PHOTOS</span>
       </header>
@@ -418,6 +220,204 @@
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4l8 8-8 8"/></svg>
         </button>
       </dialog>
+    </section>
+
+    <!-- 03 ポリシー: カードではなく、大きな明朝数字＋罫線のエディトリアルなリスト -->
+    <section id="beliefs" class="section section-tinted">
+      <header class="sec-head">
+        <span class="sec-index">03</span>
+        <h2 class="sec-title">ポリシー</h2>
+        <span class="sec-en" aria-hidden="true">POLICY</span>
+      </header>
+
+      <ol class="beliefs-list">
+        <li class="belief-item">
+          <span class="belief-no" aria-hidden="true">1</span>
+          <div class="belief-body">
+            <h3>誠実に、客観的に</h3>
+            <p>エビデンスと対話で動く。権威や安易な造語に頼らず、複雑な現実をそのまま扱う。</p>
+          </div>
+        </li>
+        <li class="belief-item">
+          <span class="belief-no" aria-hidden="true">2</span>
+          <div class="belief-body">
+            <h3>民主主義の作法を守る</h3>
+            <p>熟議を重ね、網羅的に検討する。圧力や不透明な力に頼らず、議会という公の場での対話を尽くし、一人ひとりの尊厳を何より大切にする。</p>
+          </div>
+        </li>
+        <li class="belief-item">
+          <span class="belief-no" aria-hidden="true">3</span>
+          <div class="belief-body">
+            <h3>論争を厭わず、されど敬意は忘れず</h3>
+            <p>対立意見を尊重し、たとえ極端な主張であっても、まずは冷笑せず耳を傾ける。その人自身を否定の対象にせず、罵倒・揚げ足取り・決めつけはしない。</p>
+          </div>
+        </li>
+        <li class="belief-item">
+          <span class="belief-no" aria-hidden="true">4</span>
+          <div class="belief-body">
+            <h3>可能性を信じる</h3>
+            <p>できないと決めつけず、あらゆる選択肢を探り続ける。安易な前例踏襲に逃げず、好奇心を持って、より面白いアイデアを追求する。</p>
+          </div>
+        </li>
+        <li class="belief-item">
+          <span class="belief-no" aria-hidden="true">5</span>
+          <div class="belief-body">
+            <h3>AIとともに、人間らしく</h3>
+            <p>地域に根ざした文化を育み、テクノロジーとともに自由で多様な未来を作り続ける。</p>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <!-- 政策・ビジョンセクション: 現行サイト同様、内容公開まで非表示（XXXXのまま。創作して埋めない） -->
+    <!--
+    <section id="vision" class="section">
+      <header class="sec-head">
+        <span class="sec-index">--</span>
+        <h2 class="sec-title">政策・ビジョン</h2>
+        <span class="sec-en">VISION</span>
+      </header>
+      <p>XXXX</p>
+    </section>
+    -->
+
+    <!-- 04 経歴: 座標軸のような1本の細線に、モノスペースの年号を打点するタイムライン -->
+    <section id="career" class="section">
+      <header class="sec-head">
+        <span class="sec-index">04</span>
+        <h2 class="sec-title">経歴</h2>
+        <span class="sec-en" aria-hidden="true">CAREER</span>
+      </header>
+
+      <div class="career-columns">
+        <div class="timeline-wrap">
+          <h3 class="career-subtitle">学歴・職歴</h3>
+          <ol class="timeline">
+            <li class="timeline-item">
+              <span class="timeline-year">2017–2021</span>
+              <div class="timeline-body">
+                <h4>京都大学 理学部</h4>
+                <p>物理学・宇宙物理学系。卒業研究「BROS elliptical populationにおけるSED」。</p>
+              </div>
+            </li>
+            <li class="timeline-item">
+              <span class="timeline-year">2021–2024</span>
+              <div class="timeline-body">
+                <h4>東京大学大学院 理学系研究科</h4>
+                <p>天文学専攻、修士課程修了。修士論文「初代星星団: 個数・質量分布のStreaming Velocity依存性」。</p>
+              </div>
+            </li>
+            <li class="timeline-item">
+              <span class="timeline-year">2024–</span>
+              <div class="timeline-body">
+                <h4>金融系ITコンサルティング会社</h4>
+                <p>ITコンサルタントとして金融系ITシステム開発・クラウド移行などの大規模プロジェクトに従事。</p>
+              </div>
+            </li>
+            <li class="timeline-item timeline-item--current">
+              <span class="timeline-year">2026.01</span>
+              <div class="timeline-body">
+                <h4>衆議院議員選挙（京都2区・比例近畿ブロック）立候補</h4>
+                <p>次世代政治家として京都2区・比例近畿ブロックから立候補。11,178票を獲得。</p>
+              </div>
+            </li>
+          </ol>
+        </div>
+
+        <aside class="cert-wrap">
+          <h3 class="career-subtitle">保有資格</h3>
+          <ul class="cert-list">
+            <li>応用情報技術者</li>
+            <li>統計検定準1級</li>
+            <li>AWS Cloud Practitioner</li>
+            <li>ファイナンシャルプランナー2級</li>
+            <li>証券外務員一種</li>
+            <li>高等学校教諭一種免許状（情報）</li>
+            <li>賃貸不動産経営管理士</li>
+            <li>京都・観光文化検定3級</li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 05 活動報告: note RSS（allorigins経由）。取得失敗時は必ずnoteリンクのfallbackを表示 -->
+    <section id="report" class="section section-tinted">
+      <header class="sec-head">
+        <span class="sec-index">05</span>
+        <h2 class="sec-title">活動報告</h2>
+        <span class="sec-en" aria-hidden="true">REPORT</span>
+      </header>
+
+      <div id="reportFeed" class="note-feed" aria-busy="true">
+        <div class="note-loading">
+          <i class="fas fa-spinner fa-spin" aria-hidden="true"></i> 記事を読み込み中...
+        </div>
+      </div>
+      <!-- 読み込みの成否を読み上げるための領域。画面には出さず、短い一文だけを通知する
+           （記事一覧そのものを role="status" にすると全6件が丸ごと読み上げられてしまうため） -->
+      <p id="reportFeedStatus" class="visually-hidden" role="status"></p>
+      <div class="note-link-wrap">
+        <a href="https://note.com/yusukesakai_log" target="_blank" rel="noopener" class="btn btn-line">
+          <i class="fas fa-book-open" aria-hidden="true"></i> noteをもっと見る
+        </a>
+      </div>
+    </section>
+
+    <!-- 06 政治資金 -->
+    <section id="seiji-shikin" class="section">
+      <header class="sec-head">
+        <span class="sec-index">06</span>
+        <h2 class="sec-title">政治資金</h2>
+        <span class="sec-en" aria-hidden="true">POLITICAL FUNDS</span>
+      </header>
+      <p class="sec-sub">2026年衆院選（京都2区）の選挙運動費用収支報告書の記載をもとに、収入・支出の流れと取引の一覧を公開しています。</p>
+      <figure class="funds-flow">
+        <div class="sankey-wrap" id="top-sankey"></div>
+      </figure>
+      <div class="note-link-wrap">
+        <a href="/seiji-shikin/" class="btn btn-line">
+          <i class="fas fa-yen-sign" aria-hidden="true"></i> 詳細はこちら
+        </a>
+      </div>
+    </section>
+
+    <!-- 07 AIインタビュー -->
+    <section id="meyasubako" class="section section-tinted">
+      <header class="sec-head">
+        <span class="sec-index">07</span>
+        <h2 class="sec-title">AIインタビュー</h2>
+        <span class="sec-en" aria-hidden="true">AI INTERVIEW</span>
+      </header>
+      <p class="sec-sub">テーマを選んで、AIの質問に答えるだけ。役所の手続きのオンライン化から、酒井勇輔へのご意見まで、いただいた声には酒井が目を通し、政策と活動に生かします。</p>
+
+      <ol class="meyasu-steps" aria-label="利用の流れ">
+        <li class="meyasu-step">
+          <span class="meyasu-step-num" aria-hidden="true">01</span>
+          <i class="fas fa-list-ul meyasu-step-icon" aria-hidden="true"></i>
+          <span class="meyasu-step-title">テーマを選ぶ</span>
+          <span class="meyasu-step-desc">役所の手続き／酒井へのご意見</span>
+        </li>
+        <li class="meyasu-step">
+          <span class="meyasu-step-num" aria-hidden="true">02</span>
+          <i class="fas fa-comments meyasu-step-icon" aria-hidden="true"></i>
+          <span class="meyasu-step-title">AIと話す</span>
+          <span class="meyasu-step-desc">数分の聞き取り・要約を確認して送信</span>
+        </li>
+        <li class="meyasu-step">
+          <span class="meyasu-step-num" aria-hidden="true">03</span>
+          <i class="fas fa-bullhorn meyasu-step-icon" aria-hidden="true"></i>
+          <span class="meyasu-step-title">公開・回答へ</span>
+          <span class="meyasu-step-desc">酒井が確認して掲載</span>
+        </li>
+      </ol>
+      <div class="note-link-wrap">
+        <a href="https://sakai-densuke.tail01143c.ts.net/meyasubako/" target="_blank" rel="noopener" class="btn btn-line">
+          <i class="fas fa-comment-alt" aria-hidden="true"></i> インタビューを受ける
+        </a>
+        <a href="https://sakai-densuke.tail01143c.ts.net/meyasubako/posts" target="_blank" rel="noopener" class="btn btn-line">
+          <i class="fas fa-list" aria-hidden="true"></i> みんなの投稿を見る
+        </a>
+      </div>
     </section>
 
     <!-- 08 お問い合わせ -->
