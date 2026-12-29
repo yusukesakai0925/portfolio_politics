@@ -292,9 +292,10 @@ button:focus-visible {
   text-shadow: 0 1px 12px rgba(11, 16, 32, 0.55), 0 1px 2px rgba(11, 16, 32, 0.7);
 }
 
-.hero-name { display: flex; flex-direction: column; gap: 4px; margin-bottom: 40px; }
-.hero-name-ja { font-family: var(--font-serif); font-weight: 700; font-size: 1.35rem; letter-spacing: 0.2em; text-shadow: 0 1px 12px rgba(11, 16, 32, 0.55), 0 1px 2px rgba(11, 16, 32, 0.7); }
-.hero-name-en { font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.3em; color: var(--text-dim); color: rgba(245,246,250,0.55); }
+.hero-name { display: flex; flex-direction: column; gap: 8px; margin-bottom: 40px; }
+/* 名前は覚えてもらうためキャッチコピーに次ぐ大きさに（12/30 酒井さん「酒井ゆうすけの文字が小さい」） */
+.hero-name-ja { font-family: var(--font-serif); font-weight: 800; font-size: clamp(2rem, 4.2vw, 3.2rem); line-height: 1.2; letter-spacing: 0.12em; text-shadow: 0 1px 12px rgba(11, 16, 32, 0.55), 0 1px 2px rgba(11, 16, 32, 0.7); }
+.hero-name-en { font-family: var(--font-mono); font-size: 0.8rem; letter-spacing: 0.3em; color: var(--text-dim); color: rgba(245,246,250,0.55); }
 
 .hero-cta { display: flex; flex-wrap: wrap; gap: 14px; }
 .hero .btn-line { color: var(--paper); }
