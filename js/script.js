@@ -274,7 +274,7 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
 
   // 画面の幅に合わせて枠を足し引きする
   function layout() {
-    const count = narrow.matches ? 2 : 3;
+    const count = narrow.matches ? 2 : 4;
     while (frames.length > count) frames.pop().li.remove();
     while (frames.length < count) {
       const li = document.createElement('li');
@@ -289,9 +289,9 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
     turn = 0;
   }
 
-  // 左 → 右 → 真ん中 の順に入れ替える（スマホは左 → 右）
+  // PCは 左端 → 右から2番目 → 左から2番目 → 右端、スマホは 左 → 右 の順に入れ替える
   function swap() {
-    const order = frames.length === 3 ? [0, 2, 1] : [0, 1];
+    const order = frames.length === 4 ? [0, 2, 1, 3] : [0, 1];
     const frame = frames[order[turn % order.length]];
     const i = takeNext();
     const img = makeImg(i);

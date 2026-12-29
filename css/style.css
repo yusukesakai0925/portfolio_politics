@@ -982,7 +982,8 @@ section[id] { scroll-margin-top: var(--head-h); }
 .funds-flow .sankey-legend { display: flex; justify-content: space-between; padding: 4px 10px 6px; font-size: 11px; color: #8898aa; font-family: sans-serif; user-select: none; }
 
 /* 07 写真: 横に並べた枠（PC 3つ・スマホ 2つ）の写真を1枚ずつ入れ替える。処理は js/script.js */
-.gallery-slots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.gallery-slots { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+@media (min-width: 769px) { #about { padding-bottom: 56px; } } /* PC幅だけ写真の下の余白を詰める */
 .gallery-slots[hidden], .gallery-strip[hidden] { display: none; }
 .gallery-slots a { display: block; position: relative; aspect-ratio: 1; overflow: hidden; border-radius: 2px; background: var(--line); cursor: zoom-in; }
 .gallery-slots a:focus-visible { outline: 3px solid var(--brass-bright); outline-offset: 2px; }
