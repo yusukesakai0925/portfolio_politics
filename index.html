@@ -61,16 +61,15 @@
       <nav aria-label="メインナビゲーション">
         <ul class="site-nav" id="navMenu">
           <li><a href="#about"><span class="nav-index">01</span>プロフィール</a></li>
-          <li id="navGallery"><a href="#gallery"><span class="nav-index">02</span>写真</a></li>
-          <li><a href="#beliefs"><span class="nav-index">03</span>ポリシー</a></li>
+          <li><a href="#beliefs"><span class="nav-index">02</span>ポリシー</a></li>
           <!-- 政策・ビジョンは現行サイト同様、公開まで非表示
           <li><a href="#vision">政策・ビジョン</a></li>
           -->
-          <li><a href="#career"><span class="nav-index">04</span>経歴</a></li>
-          <li><a href="#report"><span class="nav-index">05</span>活動報告</a></li>
-          <li><a href="#seiji-shikin"><span class="nav-index">06</span>政治資金</a></li>
-          <li><a href="#meyasubako"><span class="nav-index">07</span>AIインタビュー</a></li>
-          <li><a href="#contact"><span class="nav-index">08</span>お問い合わせ</a></li>
+          <li><a href="#career"><span class="nav-index">03</span>経歴</a></li>
+          <li><a href="#report"><span class="nav-index">04</span>活動報告</a></li>
+          <li><a href="#seiji-shikin"><span class="nav-index">05</span>政治資金</a></li>
+          <li><a href="#meyasubako"><span class="nav-index">06</span>AIインタビュー</a></li>
+          <li><a href="#contact"><span class="nav-index">07</span>お問い合わせ</a></li>
         </ul>
       </nav>
       <button class="hamburger" id="hamburger" aria-label="メニュー" aria-controls="navMenu" aria-expanded="false">
@@ -153,79 +152,74 @@
           </div>
         </div>
       </div>
-    </section>
-
-    <!-- 02 写真 -->
-    <section id="gallery" class="section section-gallery">
-      <header class="sec-head">
-        <span class="sec-index">02</span>
-        <h2 class="sec-title">写真</h2>
-        <span class="sec-en" aria-hidden="true">PHOTOS</span>
-      </header>
-      <ul class="gallery-slots" id="gallerySlots" aria-label="写真（押すと大きく表示）" hidden></ul>
-      <!-- 写真の一覧。JS が動かないときは横に送って見る -->
-      <div class="gallery-strip" id="galleryStrip" tabindex="0" role="region" aria-label="写真（横にスクロールできます）">
-        <ul class="gallery-track">
-          <!-- gallery:start -->
-          <li><a href="images/gallery/01-8d9e68be-l.webp"><img src="images/gallery/01-8d9e68be.webp" width="480" height="640" loading="lazy" decoding="async" alt="街頭でマイクを持って話す酒井ゆうすけ"></a></li>
-          <li><a href="images/gallery/02-e6cf0b9c-l.webp"><img src="images/gallery/02-e6cf0b9c.webp" width="774" height="640" loading="lazy" decoding="async" alt="五月祭の看板の前で両手を広げる酒井ゆうすけ"></a></li>
-          <li><a href="images/gallery/03-07b2792b-l.webp"><img src="images/gallery/03-07b2792b.webp" width="482" height="640" loading="lazy" decoding="async" alt="バーのカウンターに立つ酒井ゆうすけ"></a></li>
-          <li><a href="images/gallery/04-9c0b19bf-l.webp"><img src="images/gallery/04-9c0b19bf.webp" width="1024" height="640" loading="lazy" decoding="async" alt="自作アプリ AI Agent の家モードの画面。3Dの部屋に犬と黒猫のAIがいる"></a></li>
-          <li><a href="images/gallery/05-25a8451b-l.webp"><img src="images/gallery/05-25a8451b.webp" width="480" height="640" loading="lazy" decoding="async" alt="駅前の歩道で手を上げて話す酒井ゆうすけ"></a></li>
-          <li><a href="images/gallery/06-501e2a3f-l.webp"><img src="images/gallery/06-501e2a3f.webp" width="480" height="640" loading="lazy" decoding="async" alt="桜の花"></a></li>
-          <li><a href="images/gallery/07-59be24f1-l.webp"><img src="images/gallery/07-59be24f1.webp" width="853" height="640" loading="lazy" decoding="async" alt="藝祭の看板の前で手を広げる酒井ゆうすけ"></a></li>
-          <li><a href="images/gallery/08-ccba5b78-l.webp"><img src="images/gallery/08-ccba5b78.webp" width="482" height="640" loading="lazy" decoding="async" alt="街の一角でマイクを持って話す酒井ゆうすけ"></a></li>
-          <li><a href="images/gallery/09-63e738d3-l.webp"><img src="images/gallery/09-63e738d3.webp" width="853" height="640" loading="lazy" decoding="async" alt="会議室で開いた勉強会の様子"></a></li>
-          <li><a href="images/gallery/10-0a4d1f7c-l.webp"><img src="images/gallery/10-0a4d1f7c.webp" width="426" height="640" loading="lazy" decoding="async" alt="ちょうちんの明かりの下で踊る酒井ゆうすけ"></a></li>
-          <li><a href="images/gallery/11-1b599d4e-l.webp"><img src="images/gallery/11-1b599d4e.webp" width="853" height="640" loading="lazy" decoding="async" alt="道で休む猫"></a></li>
-          <li><a href="images/gallery/12-bbbabbdd-l.webp"><img src="images/gallery/12-bbbabbdd.webp" width="480" height="640" loading="lazy" decoding="async" alt="ヘッドマイクを着けて街頭で話す酒井ゆうすけ"></a></li>
-          <li><a href="images/gallery/13-017ccd9c-l.webp"><img src="images/gallery/13-017ccd9c.webp" width="480" height="640" loading="lazy" decoding="async" alt="宇宙飛行士の形をしたみこしの前で手を上げる酒井ゆうすけ"></a></li>
-          <li><a href="images/gallery/14-893a663a-l.webp"><img src="images/gallery/14-893a663a.webp" width="853" height="640" loading="lazy" decoding="async" alt="ノートPCを前に話す酒井ゆうすけ"></a></li>
-          <li><a href="images/gallery/15-1925bdf1-l.webp"><img src="images/gallery/15-1925bdf1.webp" width="482" height="640" loading="lazy" decoding="async" alt="青空の下でマイクを持って話す酒井ゆうすけ"></a></li>
-          <li><a href="images/gallery/16-1c11cda8-l.webp"><img src="images/gallery/16-1c11cda8.webp" width="480" height="640" loading="lazy" decoding="async" alt="荷物が並ぶ市場を見下ろす窓の前に立つ酒井ゆうすけ"></a></li>
-          <li><a href="images/gallery/17-c68a4d5f-l.webp"><img src="images/gallery/17-c68a4d5f.webp" width="853" height="640" loading="lazy" decoding="async" alt="すみだ川の看板と東京スカイツリー"></a></li>
-          <li><a href="images/gallery/18-ae44dea9-l.webp"><img src="images/gallery/18-ae44dea9.webp" width="482" height="640" loading="lazy" decoding="async" alt="生け垣のそばでマイクを持って話す酒井ゆうすけ"></a></li>
-          <li><a href="images/gallery/19-32ba0173-l.webp"><img src="images/gallery/19-32ba0173.webp" width="480" height="640" loading="lazy" decoding="async" alt="両手を上げて笑う酒井ゆうすけ"></a></li>
-          <li><a href="images/gallery/20-98ffeda3-l.webp"><img src="images/gallery/20-98ffeda3.webp" width="1024" height="640" loading="lazy" decoding="async" alt="自作アプリ AI Agent の個別モードの画面。犬のAIを中心に、役割の違うAIが輪になって並ぶ"></a></li>
-          <li><a href="images/gallery/21-295ce720-l.webp"><img src="images/gallery/21-295ce720.webp" width="482" height="640" loading="lazy" decoding="async" alt="拡声機を肩に掛けた後ろ姿と時計台"></a></li>
-          <li><a href="images/gallery/22-6b9575ac-l.webp"><img src="images/gallery/22-6b9575ac.webp" width="961" height="640" loading="lazy" decoding="async" alt="盆踊りの会場で振り返る酒井ゆうすけ"></a></li>
-          <li><a href="images/gallery/23-aaa805c0-l.webp"><img src="images/gallery/23-aaa805c0.webp" width="361" height="640" loading="lazy" decoding="async" alt="シャッターの前でヘッドマイクを着けて話す酒井ゆうすけ"></a></li>
-          <li><a href="images/gallery/24-10100479-l.webp"><img src="images/gallery/24-10100479.webp" width="480" height="640" loading="lazy" decoding="async" alt="11月祭の看板"></a></li>
-          <li><a href="images/gallery/25-84e7170d-l.webp"><img src="images/gallery/25-84e7170d.webp" width="853" height="640" loading="lazy" decoding="async" alt="スクリーンを使った勉強会の様子"></a></li>
-          <li><a href="images/gallery/26-0efe3d40-l.webp"><img src="images/gallery/26-0efe3d40.webp" width="480" height="640" loading="lazy" decoding="async" alt="テントが並ぶ催しの会場での自撮り"></a></li>
-          <li><a href="images/gallery/27-12bbc675-l.webp"><img src="images/gallery/27-12bbc675.webp" width="850" height="640" loading="lazy" decoding="async" alt="曇り空の下、集まった人の前で話す酒井ゆうすけ"></a></li>
-          <li><a href="images/gallery/28-a460f159-l.webp"><img src="images/gallery/28-a460f159.webp" width="480" height="640" loading="lazy" decoding="async" alt="駅伝発祥の地の碑の前での自撮り"></a></li>
-          <!-- gallery:end -->
-        </ul>
-      </div>
-      <button type="button" class="gallery-more" id="galleryMore" hidden>他の写真を見る</button>
-      <dialog class="photo-list" id="photoList" aria-labelledby="photoListTitle">
-        <div class="photo-list-head">
-          <p class="photo-list-title" id="photoListTitle">写真の一覧</p>
-          <button type="button" class="photo-list-close" aria-label="一覧を閉じる">
+      <!-- プロフィールの中の写真（3秒ごとに入れ替え） -->
+      <div class="about-gallery section-gallery" id="gallery">
+        <ul class="gallery-slots" id="gallerySlots" aria-label="写真（押すと大きく表示）" hidden></ul>
+        <!-- 写真の一覧。JS が動かないときは横に送って見る -->
+        <div class="gallery-strip" id="galleryStrip" tabindex="0" role="region" aria-label="写真（横にスクロールできます）">
+          <ul class="gallery-track">
+            <!-- gallery:start -->
+            <li><a href="images/gallery/01-8d9e68be-l.webp"><img src="images/gallery/01-8d9e68be.webp" width="480" height="640" loading="lazy" decoding="async" alt="街頭でマイクを持って話す酒井ゆうすけ"></a></li>
+            <li><a href="images/gallery/02-e6cf0b9c-l.webp"><img src="images/gallery/02-e6cf0b9c.webp" width="774" height="640" loading="lazy" decoding="async" alt="五月祭の看板の前で両手を広げる酒井ゆうすけ"></a></li>
+            <li><a href="images/gallery/03-07b2792b-l.webp"><img src="images/gallery/03-07b2792b.webp" width="482" height="640" loading="lazy" decoding="async" alt="バーのカウンターに立つ酒井ゆうすけ"></a></li>
+            <li><a href="images/gallery/04-9c0b19bf-l.webp"><img src="images/gallery/04-9c0b19bf.webp" width="1024" height="640" loading="lazy" decoding="async" alt="自作アプリ AI Agent の家モードの画面。3Dの部屋に犬と黒猫のAIがいる"></a></li>
+            <li><a href="images/gallery/05-25a8451b-l.webp"><img src="images/gallery/05-25a8451b.webp" width="480" height="640" loading="lazy" decoding="async" alt="駅前の歩道で手を上げて話す酒井ゆうすけ"></a></li>
+            <li><a href="images/gallery/06-501e2a3f-l.webp"><img src="images/gallery/06-501e2a3f.webp" width="480" height="640" loading="lazy" decoding="async" alt="桜の花"></a></li>
+            <li><a href="images/gallery/07-59be24f1-l.webp"><img src="images/gallery/07-59be24f1.webp" width="853" height="640" loading="lazy" decoding="async" alt="藝祭の看板の前で手を広げる酒井ゆうすけ"></a></li>
+            <li><a href="images/gallery/08-ccba5b78-l.webp"><img src="images/gallery/08-ccba5b78.webp" width="482" height="640" loading="lazy" decoding="async" alt="街の一角でマイクを持って話す酒井ゆうすけ"></a></li>
+            <li><a href="images/gallery/09-63e738d3-l.webp"><img src="images/gallery/09-63e738d3.webp" width="853" height="640" loading="lazy" decoding="async" alt="会議室で開いた勉強会の様子"></a></li>
+            <li><a href="images/gallery/10-0a4d1f7c-l.webp"><img src="images/gallery/10-0a4d1f7c.webp" width="426" height="640" loading="lazy" decoding="async" alt="ちょうちんの明かりの下で踊る酒井ゆうすけ"></a></li>
+            <li><a href="images/gallery/11-1b599d4e-l.webp"><img src="images/gallery/11-1b599d4e.webp" width="853" height="640" loading="lazy" decoding="async" alt="道で休む猫"></a></li>
+            <li><a href="images/gallery/12-bbbabbdd-l.webp"><img src="images/gallery/12-bbbabbdd.webp" width="480" height="640" loading="lazy" decoding="async" alt="ヘッドマイクを着けて街頭で話す酒井ゆうすけ"></a></li>
+            <li><a href="images/gallery/13-017ccd9c-l.webp"><img src="images/gallery/13-017ccd9c.webp" width="480" height="640" loading="lazy" decoding="async" alt="宇宙飛行士の形をしたみこしの前で手を上げる酒井ゆうすけ"></a></li>
+            <li><a href="images/gallery/14-893a663a-l.webp"><img src="images/gallery/14-893a663a.webp" width="853" height="640" loading="lazy" decoding="async" alt="ノートPCを前に話す酒井ゆうすけ"></a></li>
+            <li><a href="images/gallery/15-1925bdf1-l.webp"><img src="images/gallery/15-1925bdf1.webp" width="482" height="640" loading="lazy" decoding="async" alt="青空の下でマイクを持って話す酒井ゆうすけ"></a></li>
+            <li><a href="images/gallery/16-1c11cda8-l.webp"><img src="images/gallery/16-1c11cda8.webp" width="480" height="640" loading="lazy" decoding="async" alt="荷物が並ぶ市場を見下ろす窓の前に立つ酒井ゆうすけ"></a></li>
+            <li><a href="images/gallery/17-c68a4d5f-l.webp"><img src="images/gallery/17-c68a4d5f.webp" width="853" height="640" loading="lazy" decoding="async" alt="すみだ川の看板と東京スカイツリー"></a></li>
+            <li><a href="images/gallery/18-ae44dea9-l.webp"><img src="images/gallery/18-ae44dea9.webp" width="482" height="640" loading="lazy" decoding="async" alt="生け垣のそばでマイクを持って話す酒井ゆうすけ"></a></li>
+            <li><a href="images/gallery/19-32ba0173-l.webp"><img src="images/gallery/19-32ba0173.webp" width="480" height="640" loading="lazy" decoding="async" alt="両手を上げて笑う酒井ゆうすけ"></a></li>
+            <li><a href="images/gallery/20-98ffeda3-l.webp"><img src="images/gallery/20-98ffeda3.webp" width="1024" height="640" loading="lazy" decoding="async" alt="自作アプリ AI Agent の個別モードの画面。犬のAIを中心に、役割の違うAIが輪になって並ぶ"></a></li>
+            <li><a href="images/gallery/21-295ce720-l.webp"><img src="images/gallery/21-295ce720.webp" width="482" height="640" loading="lazy" decoding="async" alt="拡声機を肩に掛けた後ろ姿と時計台"></a></li>
+            <li><a href="images/gallery/22-6b9575ac-l.webp"><img src="images/gallery/22-6b9575ac.webp" width="961" height="640" loading="lazy" decoding="async" alt="盆踊りの会場で振り返る酒井ゆうすけ"></a></li>
+            <li><a href="images/gallery/23-aaa805c0-l.webp"><img src="images/gallery/23-aaa805c0.webp" width="361" height="640" loading="lazy" decoding="async" alt="シャッターの前でヘッドマイクを着けて話す酒井ゆうすけ"></a></li>
+            <li><a href="images/gallery/24-10100479-l.webp"><img src="images/gallery/24-10100479.webp" width="480" height="640" loading="lazy" decoding="async" alt="11月祭の看板"></a></li>
+            <li><a href="images/gallery/25-84e7170d-l.webp"><img src="images/gallery/25-84e7170d.webp" width="853" height="640" loading="lazy" decoding="async" alt="スクリーンを使った勉強会の様子"></a></li>
+            <li><a href="images/gallery/26-0efe3d40-l.webp"><img src="images/gallery/26-0efe3d40.webp" width="480" height="640" loading="lazy" decoding="async" alt="テントが並ぶ催しの会場での自撮り"></a></li>
+            <li><a href="images/gallery/27-12bbc675-l.webp"><img src="images/gallery/27-12bbc675.webp" width="850" height="640" loading="lazy" decoding="async" alt="曇り空の下、集まった人の前で話す酒井ゆうすけ"></a></li>
+            <li><a href="images/gallery/28-a460f159-l.webp"><img src="images/gallery/28-a460f159.webp" width="480" height="640" loading="lazy" decoding="async" alt="駅伝発祥の地の碑の前での自撮り"></a></li>
+            <!-- gallery:end -->
+          </ul>
+        </div>
+        <button type="button" class="gallery-more" id="galleryMore" hidden>他の写真を見る</button>
+        <dialog class="photo-list" id="photoList" aria-labelledby="photoListTitle">
+          <div class="photo-list-head">
+            <p class="photo-list-title" id="photoListTitle">写真の一覧</p>
+            <button type="button" class="photo-list-close" aria-label="一覧を閉じる">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg>
+            </button>
+          </div>
+          <ul class="photo-list-grid" id="photoListGrid"></ul>
+        </dialog>
+        <dialog class="photo-view" id="photoView" aria-label="写真の拡大表示">
+          <img id="photoViewImg" alt="">
+          <button type="button" class="photo-view-close" aria-label="閉じる">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg>
           </button>
-        </div>
-        <ul class="photo-list-grid" id="photoListGrid"></ul>
-      </dialog>
-      <dialog class="photo-view" id="photoView" aria-label="写真の拡大表示">
-        <img id="photoViewImg" alt="">
-        <button type="button" class="photo-view-close" aria-label="閉じる">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg>
-        </button>
-        <button type="button" class="photo-view-prev" aria-label="前の写真">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4l-8 8 8 8"/></svg>
-        </button>
-        <button type="button" class="photo-view-next" aria-label="次の写真">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4l8 8-8 8"/></svg>
-        </button>
-      </dialog>
+          <button type="button" class="photo-view-prev" aria-label="前の写真">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4l-8 8 8 8"/></svg>
+          </button>
+          <button type="button" class="photo-view-next" aria-label="次の写真">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4l8 8-8 8"/></svg>
+          </button>
+        </dialog>
+      </div>
     </section>
 
-    <!-- 03 ポリシー: カードではなく、大きな明朝数字＋罫線のエディトリアルなリスト -->
+
+    <!-- 02 ポリシー: カードではなく、大きな明朝数字＋罫線のエディトリアルなリスト -->
     <section id="beliefs" class="section section-tinted">
       <header class="sec-head">
-        <span class="sec-index">03</span>
+        <span class="sec-index">02</span>
         <h2 class="sec-title">ポリシー</h2>
         <span class="sec-en" aria-hidden="true">POLICY</span>
       </header>
@@ -281,10 +275,10 @@
     </section>
     -->
 
-    <!-- 04 経歴: 座標軸のような1本の細線に、モノスペースの年号を打点するタイムライン -->
+    <!-- 03 経歴: 座標軸のような1本の細線に、モノスペースの年号を打点するタイムライン -->
     <section id="career" class="section">
       <header class="sec-head">
-        <span class="sec-index">04</span>
+        <span class="sec-index">03</span>
         <h2 class="sec-title">経歴</h2>
         <span class="sec-en" aria-hidden="true">CAREER</span>
       </header>
@@ -340,10 +334,10 @@
       </div>
     </section>
 
-    <!-- 05 活動報告: note RSS（allorigins経由）。取得失敗時は必ずnoteリンクのfallbackを表示 -->
+    <!-- 04 活動報告: note RSS（allorigins経由）。取得失敗時は必ずnoteリンクのfallbackを表示 -->
     <section id="report" class="section section-tinted">
       <header class="sec-head">
-        <span class="sec-index">05</span>
+        <span class="sec-index">04</span>
         <h2 class="sec-title">活動報告</h2>
         <span class="sec-en" aria-hidden="true">REPORT</span>
       </header>
@@ -363,10 +357,10 @@
       </div>
     </section>
 
-    <!-- 06 政治資金 -->
+    <!-- 05 政治資金 -->
     <section id="seiji-shikin" class="section">
       <header class="sec-head">
-        <span class="sec-index">06</span>
+        <span class="sec-index">05</span>
         <h2 class="sec-title">政治資金</h2>
         <span class="sec-en" aria-hidden="true">POLITICAL FUNDS</span>
       </header>
@@ -381,10 +375,10 @@
       </div>
     </section>
 
-    <!-- 07 AIインタビュー -->
+    <!-- 06 AIインタビュー -->
     <section id="meyasubako" class="section section-tinted">
       <header class="sec-head">
-        <span class="sec-index">07</span>
+        <span class="sec-index">06</span>
         <h2 class="sec-title">AIインタビュー</h2>
         <span class="sec-en" aria-hidden="true">AI INTERVIEW</span>
       </header>
@@ -420,10 +414,10 @@
       </div>
     </section>
 
-    <!-- 08 お問い合わせ -->
+    <!-- 07 お問い合わせ -->
     <section id="contact" class="section">
       <header class="sec-head">
-        <span class="sec-index">08</span>
+        <span class="sec-index">07</span>
         <h2 class="sec-title">お問い合わせ</h2>
         <span class="sec-en" aria-hidden="true">CONTACT</span>
       </header>

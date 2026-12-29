@@ -1008,6 +1008,7 @@ section[id] { scroll-margin-top: var(--head-h); }
 .gallery-track a { display: block; cursor: zoom-in; }
 .gallery-track a:focus-visible { outline: 3px solid var(--brass-bright); outline-offset: -3px; }
 .gallery-track img { width: auto; height: 300px; max-width: none; }
+.about-gallery { margin-top: 48px; }
 .section-gallery > .gallery-more {
   display: block;
   width: fit-content;
